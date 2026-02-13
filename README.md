@@ -179,10 +179,9 @@ When repeating, the script automatically detects if the IP is the same as the pr
 Edit `tested_domains.txt` — one URL per line:
 
 ```
-https://pulsebrowser.net
-https://getpulsebrowser.com
-https://browsergo.com
-https://pulseupdate.com
+https://browser.net
+https://browser.com
+https://update.com
 https://newdomain.com
 ```
 
@@ -290,14 +289,13 @@ Each round performs these checks (each in a fresh browser with a clean temp prof
 
 | Test | Source | Pass Condition | Fail Action |
 |------|--------|----------------|-------------|
-| **DL Subdomains** | `tested_dl_subdomains.txt` | Redirects to pulsebrowser.com | Blocked labels listed |
+| **DL Subdomains** | `tested_dl_subdomains.txt` | Redirects to browser.com | Blocked labels listed |
 | **Domains** | `tested_domains.txt` | Page loads without error | Screenshot saved |
 
 Default domains in `tested_domains.txt`:
-- `pulsebrowser.net` → "pulsebrowser.net Status" column
-- `getpulsebrowser.com` → "getpulsebrowser.com Status" column
-- `browsergo.com` → "browsergo.com Status" column
-- `pulseupdate.com` → "pulseupdate.com Status" column
+- `browser.net` → "browser.net Status" column
+- `browser.com` → "browser.com Status" column
+- `update.com` → "update.com Status" column
 
 Add any new domain to `tested_domains.txt` and it will automatically appear as a new column in the CSV results.
 
@@ -314,11 +312,11 @@ Add any new domain to `tested_domains.txt` and it will automatically appear as a
 
 ```
   [RETRY] get1 - ERR_NETWORK_CHANGED (in-session retry 1/3)
-  [OK] get1 - Redirected to pulsebrowser.com
+  [OK] get1 - Redirected to browser.com
 
-  [RETRY] browsergo.com - ERR_NAME_NOT_RESOLVED (fresh browser attempt 1/3)
-  [RETRY] browsergo.com - ERR_NAME_NOT_RESOLVED (fresh browser attempt 2/3)
-  [FAIL] browsergo.com - ERR_NAME_NOT_RESOLVED (failed after 3 attempts)
+  [RETRY] browser.com - ERR_NAME_NOT_RESOLVED (fresh browser attempt 1/3)
+  [RETRY] browser.com - ERR_NAME_NOT_RESOLVED (fresh browser attempt 2/3)
+  [FAIL] browser.com - ERR_NAME_NOT_RESOLVED (failed after 3 attempts)
 ```
 
 ### Chrome Error Codes
@@ -326,7 +324,7 @@ Add any new domain to `tested_domains.txt` and it will automatically appear as a
 All failures log the actual Chrome error code:
 
 ```
-[FAIL] pulsebrowser.net - ERR_NAME_NOT_RESOLVED (failed after 3 attempts)
+[FAIL] browser.net - ERR_NAME_NOT_RESOLVED (failed after 3 attempts)
 [BLOCKED] get14 - ERR_CONNECTION_REFUSED (failed after 3 attempts)
 ```
 
@@ -436,8 +434,8 @@ python starvpn_isp_test.py --all
 
 | Setting | Location | Default |
 |---------|----------|---------|
-| **Domains to test** | `tested_domains.txt` | pulsebrowser.net, getpulsebrowser.com, browsergo.com, pulseupdate.com |
-| **DL Subdomains** | `tested_dl_subdomains.txt` | get1–get36.pulsebrowser.net |
+| **Domains to test** | `tested_domains.txt` | browser.net, browser.com, update.com |
+| **DL Subdomains** | `tested_dl_subdomains.txt` | free1–free207.browser.net |
 | **Test rounds** | `schedule` array in `starvpn_config.json` | 51 rounds across 9 countries |
 | **Page load timeout** | `PAGE_LOAD_TIMEOUT` in script | 90 seconds |
 | **Subdomain load timeout** | `SUBDOMAIN_LOAD_TIMEOUT` in script | 60 seconds |
