@@ -1,5 +1,7 @@
 # StarVPN ISP Test
 
+> *Refactored pytest framework version: [qa-pytest-vpn-selenium](https://github.com/aarontkh/qa-pytest-vpn-selenium)*
+
 Automated testing tool that verifies domain and subdomain availability across multiple geographic locations and ISPs using StarVPN for IP rotation.
 
 ---
